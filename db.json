@@ -62,8 +62,8 @@
       "category": "Printer",
       "requesterId": 4,
       "assigneeId": 2,
-      "createdAt": "2026-10-01T06:12:00Z",
-      "updatedAt": "2026-10-02T12:12:00Z"
+      "createdAt": "2026-10-01T06:12:00.000Z",
+      "updatedAt": "2026-12-18T05:54:37.129Z"
     },
     {
       "id": 2,
@@ -182,8 +182,8 @@
       "category": "Kompyuter",
       "requesterId": 4,
       "assigneeId": 3,
-      "createdAt": "2026-10-15T12:10:00Z",
-      "updatedAt": "2026-10-17T11:10:00Z"
+      "createdAt": "2026-12-17T13:41:18.786Z",
+      "updatedAt": "2026-12-18T07:10:23.246Z"
     },
     {
       "id": 12,
@@ -350,8 +350,8 @@
       "category": "Boshqa",
       "requesterId": 4,
       "assigneeId": null,
-      "createdAt": "2026-11-04T04:58:00Z",
-      "updatedAt": "2026-11-04T04:58:00Z"
+      "createdAt": "2026-11-04T04:58:00.000Z",
+      "updatedAt": "2026-12-18T07:15:34.098Z"
     },
     {
       "id": 26,
@@ -362,8 +362,8 @@
       "category": "Dasturiy taʼminot",
       "requesterId": 5,
       "assigneeId": null,
-      "createdAt": "2026-11-05T11:42:00Z",
-      "updatedAt": "2026-11-05T11:42:00Z"
+      "createdAt": "2026-12-17T13:41:10.316Z",
+      "updatedAt": "2026-12-18T05:54:18.536Z"
     },
     {
       "id": 27,
@@ -376,6 +376,78 @@
       "assigneeId": null,
       "createdAt": "2026-11-06T07:27:00Z",
       "updatedAt": "2026-11-06T07:27:00Z"
+    },
+    {
+      "title": "Sasha",
+      "description": "s",
+      "status": "closed",
+      "priority": "urgent",
+      "category": "Printer",
+      "requesterId": null,
+      "assigneeId": null,
+      "createdAt": "2026-12-15T10:39:01.064Z",
+      "updatedAt": "2026-12-15T10:39:01.064Z",
+      "id": 29
+    },
+    {
+      "title": "12.12.12",
+      "description": "",
+      "status": "new",
+      "priority": "low",
+      "category": "Printer",
+      "requesterId": 4,
+      "assigneeId": 2,
+      "createdAt": "2026-12-09T19:00:00.000Z",
+      "updatedAt": "2026-12-17T13:55:10.618Z",
+      "id": 30
+    },
+    {
+      "title": "ythh145",
+      "description": "",
+      "status": "new",
+      "priority": "low",
+      "category": "Boshqa",
+      "requesterId": 5,
+      "assigneeId": 2,
+      "createdAt": "2026-12-11T19:00:00.000Z",
+      "updatedAt": "2026-12-18T04:33:05.319Z",
+      "id": 31
+    },
+    {
+      "title": "qwe45",
+      "description": "",
+      "status": "new",
+      "priority": "low",
+      "category": "Boshqa",
+      "requesterId": 4,
+      "assigneeId": 2,
+      "createdAt": "2026-12-12T19:00:00.000Z",
+      "updatedAt": "2026-12-18T04:34:18.639Z",
+      "id": 32
+    },
+    {
+      "title": "789456",
+      "description": "",
+      "status": "new",
+      "priority": "low",
+      "category": "Boshqa",
+      "requesterId": 4,
+      "assigneeId": 2,
+      "createdAt": "2026-12-10T19:00:00.000Z",
+      "updatedAt": "2026-12-18T05:40:32.875Z",
+      "id": 33
+    },
+    {
+      "title": "xcvxcv\\\\\\",
+      "description": "",
+      "status": "new",
+      "priority": "medium",
+      "category": "Printer",
+      "requesterId": 4,
+      "assigneeId": 2,
+      "createdAt": "2026-12-17T19:00:00.000Z",
+      "updatedAt": "2026-12-18T07:20:04.642Z",
+      "id": 34
     }
   ],
   "comments": [

@@ -216,3 +216,12 @@ this.ticketsService
 ### 2026-11-27
 
 - Service documentation
+---------------------------------------------------------------------------------------------------------
+
+### 2026-12-15
+
+### Oʻrgandim 
+-Kastom validador 
+
+### Loyihada
+- ADD knopkasini, forma yaratildi va yuborildi

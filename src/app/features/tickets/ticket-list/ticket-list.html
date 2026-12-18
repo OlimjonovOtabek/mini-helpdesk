@@ -1,9 +1,25 @@
 <section class="page">
   <header class="page-header">
-    <h1>Murojaatlar</h1>
-    @if (!loading()) {
-    <span class="count">{{ tickets().length }} ta</span>
-    }
+    <div class="appeal">
+      <h1>Murojaatlar</h1>
+      @if (!loading()) {
+      <span class="count">{{ tickets().length }} ta</span>
+      }
+    </div>
+    <div class="">
+      <button class="" pButton (click)="visible = true">Yangi murojaat</button>
+      <p-dialog [(visible)]="visible" [modal]="true" header="Forma" [style]="{ width: '28rem' }">
+        <ng-template #header>
+          <span>Edit Ticket</span>
+
+          <button type="button" (click)="formComponent.confirm()">
+            X
+          </button>
+        </ng-template>
+        <app-form #formComponent (ticketCreated)="onTicketCreated($event)" [ticket]="ticket()"
+          (upData)="onUpData($event)" ></app-form>
+      </p-dialog>
+    </div>
   </header>
 
   <div class="card">
@@ -14,9 +30,7 @@
     </div>
 
     <p-table [value]="tickets()" [tableStyle]="{ 'min-width': '960px' }" dataKey="id" [rowHover]="true"
-      [scrollable]="true" /* [paginator]="true" */ /* [rows]="perPage()" */ /* [first]="first()" */ /*
-      [totalRecords]="totalRecords()" */ /* [rowsPerPageOptions]="[5, 10, 20]" */ /* [lazy]="true" */ /*
-      [lazyLoadOnInit]="false" */ /* paginatorDropdownAppendTo="body" */ /* (onLazyLoad)="onPageChange($event)" */>
+      [scrollable]="true">
       <ng-template #header>
         <tr>
           <th class="id-cell">#</th>
@@ -45,21 +59,20 @@
           <td>
             {{ticket.assigneeId | userName: users()}}
           </td>
-          <td 
-          class="date-cell" 
-          pTooltip="{{ticket.createdAt | date:'dd.MM.yyyy'}}" 
-          tooltipPosition="top">{{
-            ticket.createdAt | timeAgo}} 
-            </td>
-          <td 
-          class="date-cell" 
-          pTooltip="{{ticket.createdAt | date:'dd.MM.yyyy'}}" 
-          tooltipPosition="top">
-          {{ticket.updatedAt | timeAgo}}
-        </td>
+          <td class="date-cell" pTooltip="{{ticket.createdAt | date:'dd.MM.yyyy'}}" tooltipPosition="top">{{
+            ticket.createdAt | timeAgo}}
+          </td>
+          <td class="date-cell" pTooltip="{{ticket.createdAt | date:'dd.MM.yyyy'}}" tooltipPosition="top">
+            {{ticket.updatedAt | timeAgo}}
+          </td>
           <td class="actions-cell">
             <p-button icon="pi pi-trash" severity="danger" size="small" [text]="true" [rounded]="true"
               ariaLabel="Oʻchirish" (onClick)="confirmDelete(ticket)" />
+            <!-- <svg data-p-icon="pencil"></svg> -->
+          </td>
+          <td class="actions-cell">
+
+            <svg data-p-icon="pencil" class="pencil" (click)="editTicket(ticket)"></svg>
           </td>
         </tr>
       </ng-template>
