@@ -12,12 +12,12 @@
         <ng-template #header>
           <span>Edit Ticket</span>
 
-          <button type="button" (click)="formComponent.confirm()">
+          <button type="button" (click)="formComponent.confirm()" >
             X
           </button>
         </ng-template>
         <app-form #formComponent (ticketCreated)="onTicketCreated($event)" [ticket]="ticket()"
-          (upData)="onUpData($event)" ></app-form>
+          (upData)="onUpData($event)"></app-form>
       </p-dialog>
     </div>
   </header>

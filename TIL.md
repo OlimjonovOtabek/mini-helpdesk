@@ -225,3 +225,12 @@ this.ticketsService
 
 ### Loyihada
 - ADD knopkasini, forma yaratildi va yuborildi
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+### 2026-12-18
+
+### Oʻrgandim 
+- Kastom validator yaratishni
+
+### Loyihada
+- UpDate kilganda forma ma'lumotlar blan toldilgan holda yaratilvoti va saklanvoti

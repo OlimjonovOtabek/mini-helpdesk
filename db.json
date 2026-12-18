@@ -436,18 +436,6 @@
       "createdAt": "2026-12-10T19:00:00.000Z",
       "updatedAt": "2026-12-18T05:40:32.875Z",
       "id": 33
-    },
-    {
-      "title": "xcvxcv\\\\\\",
-      "description": "",
-      "status": "new",
-      "priority": "medium",
-      "category": "Printer",
-      "requesterId": 4,
-      "assigneeId": 2,
-      "createdAt": "2026-12-17T19:00:00.000Z",
-      "updatedAt": "2026-12-18T07:20:04.642Z",
-      "id": 34
     }
   ],
   "comments": [

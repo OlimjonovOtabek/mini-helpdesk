@@ -114,6 +114,7 @@ export class Form {
     this.isSubmitting.set(true)
     new Date()
     const formValue = this.form.getRawValue()
+    
     const value = {
       ...formValue,
       createdAt: new Date(formValue.createdAt).toISOString(),

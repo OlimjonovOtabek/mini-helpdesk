@@ -1,9 +1,10 @@
 <p-confirmdialog />
+
 <form [formGroup]="form" (ngSubmit)="submit()" class="form">
 
     <div class="wrap_input">
         <input type="text" formControlName="title" placeholder="Sarlavha" pInputText class="input">
-        @if (form.controls.title.hasError('required')&& form.controls.title.touched) {
+        @if (form.controls.title.hasError('required') && form.controls.title.touched) {
         <p class="red">Sarlavha Majburiy</p>
         }
         @if (form.controls.title.hasError('trimmedMinLength')&& form.controls.title.touched) {
