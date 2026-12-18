@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, EventEmitter, inject, Output, output, signal, ViewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MessageService } from 'primeng/api';
 import { Button } from 'primeng/button';
@@ -16,9 +16,16 @@ import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { TimeAgoPipe } from '../../../shared/pipe/time-ago-pipe';
 import { UserNamePipe } from '../../../shared/pipe/user-name-pipe';
+import { Notification } from '../../../core/notification/notification';
+import { ButtonModule } from 'primeng/button';
+import { DialogModule } from 'primeng/dialog';
+import { Form } from '../../../shared/form/form';
+import { Pencil } from '@primeicons/angular/pencil';
+import { UserService } from '../../../api/users/user.service';
 
 @Component({
-  imports: [Button, ConfirmDialog, PriorityBadge, ProgressBar, StatusBadge, TableModule, Tooltip, TooltipModule, RouterLink,DatePipe,TimeAgoPipe,UserNamePipe],
+  imports: [Button, Form, ConfirmDialog, PriorityBadge, ProgressBar, StatusBadge, TableModule, Tooltip, TooltipModule, RouterLink, DatePipe, TimeAgoPipe, UserNamePipe, ButtonModule, DialogModule, Pencil],
+  providers: [TicketsService],
   selector: 'app-ticket-list',
   styleUrl: './ticket-list.scss',
   templateUrl: './ticket-list.html',
@@ -29,8 +36,14 @@ export class TicketList {
   private readonly ticketsService = inject(TicketsService);
   private readonly messageService = inject(MessageService);
   private readonly destroyRef = inject(DestroyRef);
+  private notification = inject(Notification)
 
+  userService = inject(UserService)
+
+
+  usersInterface = signal<User[] | null>([])
   protected readonly tickets = signal<Ticket[]>([]);
+  readonly ticket = signal<Ticket | null>(null)
   protected readonly users = signal<User[]>([]);
   protected readonly loading = signal(true);
 
@@ -43,6 +56,7 @@ export class TicketList {
   perPage = signal(10)
   first = signal(0)
   totalRecords = signal(0)
+  visible: boolean = false;
 
   constructor() {
     this.loadTickets()
@@ -52,6 +66,7 @@ export class TicketList {
       .pipe(takeUntilDestroyed())
       .subscribe((users) => this.users.set(users));
   }
+
 
   loadTickets() {
     this.loading.set(true)
@@ -76,14 +91,14 @@ export class TicketList {
 
   onPageChange(event: TableLazyLoadEvent) {
     debugger;
-    
+
     // const first = event.first ?? 0;
     // const rows = event.rows ?? 10;
-    
+
     // this.first.set(first);
     // this.perPage.set(rows);
     // this.page.set(Math.floor(first / rows) + 1);
-    
+
 
     // console.log('Page:', page);
     // console.log('Rows:', rows);
@@ -132,11 +147,29 @@ export class TicketList {
       .delete(ticket.id)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Murojaat oʻchirildi',
-          life: 3000,
-        });
+        this.notification.success("Murojaat oʻchirildi")
+        this.loadTickets()
       });
   }
+  onTicketCreated(data: Ticket) {
+    this.visible = false
+    // this.tickets.update(v => [...v, data])
+    this.loadTickets()
+  }
+  onUpData(upData: Ticket) {
+    this.visible = false
+    // this.tickets.update(tickets =>
+    //   tickets.map(ticket =>
+    //     ticket.id === upData.id ? upData : ticket
+    //   )
+    // )
+    this.loadTickets()
+  }
+  editTicket(ticlet: Ticket) {
+    this.ticket.set(ticlet)
+    this.visible = true
+  }
+
+  @ViewChild('formComponent') formComponent!: Form;
 }
+// 

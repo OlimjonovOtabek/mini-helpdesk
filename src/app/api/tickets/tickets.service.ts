@@ -10,12 +10,12 @@ export class TicketsService {
   private readonly baseUrl = `${inject(API_URL)}/tickets`;
 
   getAll(page: number, perPage: number): Observable<HttpResponse<Ticket[]>> {
-    return this.http.get<Ticket[]>(this.baseUrl,{
+    return this.http.get<Ticket[]>(this.baseUrl, {
       params: {
-      // _page: page,
-      // _per_page: perPage
-    },
-     observe: 'response'
+        // _page: page,
+        // _per_page: perPage
+      },
+      observe: 'response'
     });
   }
 
@@ -25,5 +25,12 @@ export class TicketsService {
 
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
+  }
+
+  createTicket(data: Omit<Ticket, 'id'>) {
+    return this.http.post<Ticket>(this.baseUrl, data)
+  }
+  upData(id:number,data:Partial<Ticket>) {
+    return this.http.patch<Ticket>(`${this.baseUrl}/${id}`,data)
   }
 }
